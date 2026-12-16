@@ -2,7 +2,7 @@
 
     python data_toolkit/predict_emission.py --run_config <config.yaml> --ckpt <checkpoint> \
         --sids_file <file> --out_dir <dir> --shape_latent_dir <dir> --pbr_latent_dir <dir> \
-        --cond_dirs <dir>[,<dir> ...] [--draws 1] [--seed 0] [--steps 12] [--shard i --n_shards n] \
+        --cond_dirs <dir>[,<dir> ...] [--draws 1] [--seed 0] [--steps 50] [--shard i --n_shards n] \
         [--ma_out_dir <dir>]
 
 The denoiser comes from the run's `config.yaml` through this repo's registries (`SegviGenSLatFlowModel`)
@@ -114,7 +114,7 @@ def main():
     ap.add_argument("--cond_dirs", required=True, help="comma-separated, searched in order for <sid>/cond_pos.pth")
     ap.add_argument("--draws", type=int, default=1)
     ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--steps", type=int, default=12)
+    ap.add_argument("--steps", type=int, default=50)
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--n_shards", type=int, default=1)
     ap.add_argument("--ma_out_dir", default=None, help="also write mask x albedo here")
